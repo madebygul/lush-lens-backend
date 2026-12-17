@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lush Lens Admin</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#fbf7f4;color:#332629;margin:0;padding:16px}
+h1{font:500 28px Georgia,serif;color:#824956;margin:0}h2{font:500 20px Georgia,serif;margin:0 0 10px}
+.card{background:#fffdfb;border:1px solid #eadedb;padding:16px;margin-bottom:14px}
+input,select,button{font:inherit;padding:9px 11px;border:1px solid #eadedb;background:#fff;border-radius:2px}
+button{background:#824956;color:#fff;border-color:#824956;cursor:pointer}button.alt{background:#fff;color:#824956}
+button:disabled{opacity:.5}
+#login{max-width:380px;margin:60px auto}#login input{width:100%;margin:6px 0}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stat{background:#fffdfb;border:1px solid #eadedb;padding:10px 14px;min-width:110px}.stat b{display:block;font-size:20px;color:#824956}.stat span{font-size:11px;color:#88777a;text-transform:uppercase;letter-spacing:1px}
+.layout{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.toolbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}.toolbar input{flex:1;min-width:140px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:7px 8px;border-bottom:1px solid #eadedb;text-align:left}
+tr.row{cursor:pointer}tr.row:hover,tr.sel{background:#f6ebe8}
+.badge{font-size:11px;padding:2px 8px;border-radius:10px;background:#efd5d6;color:#824956;white-space:nowrap}
+.badge.delivered{background:#e1eddf;color:#34533b}.badge.cancelled{background:#eee;color:#777}
+.muted{color:#88777a;font-size:12px}.err{color:#a33}.row2{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row2>*{flex:1;min-width:120px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:10px 0}
+.it{border:1px solid #eadedb;background:#fff;font-size:12px}.it img{width:100%;aspect-ratio:4/4.7;object-fit:cover;display:block;background:#f1e4e1}
+.it div{padding:6px 8px}.thumbs{display:flex;gap:4px;margin-top:4px}.thumbs img{width:34px;height:40px;object-fit:cover;border:1px solid #eadedb}
+pre{background:#f6ebe8;padding:10px;white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;margin:8px 0}
+img.scan{max-width:100%;border:1px solid #eadedb;margin-top:8px}
+@media print{body>*:not(#app),header,.stats,#listPane,.noprint{display:none!important}.layout{display:block}#app{display:block!important}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<div id="login" class="card">
+  <div style="width:56px;height:56px;border-radius:50%;border:1px solid #bd7e89;color:#824956;display:flex;align-items:center;justify-content:center;font:italic 22px Georgia,serif;margin:0 auto 10px">LL</div>
+  <h1 style="text-align:center">Admin Login</h1>
+  <p class="muted">Team login</p>
+  <input id="email" type="email" placeholder="Email" autocomplete="username">
+  <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+  <button id="loginBtn" style="width:100%">Login</button>
+  <div id="loginErr" class="err"></div>
+  <p class="muted" style="text-align:center;margin-top:14px"><a href="/" style="color:#824956">← Back to shop</a></p>
+</div>
+
+<div id="app" hidden>
+  <header><h1>Orders</h1><div><button class="alt" onclick="load()">Refresh</button> <button class="alt" onclick="logout()">Logout</button></div></header>
+  <div class="stats" id="stats"></div>
+  <div class="layout">
+    <div class="card" id="listPane">
+      <div class="toolbar">
+        <input id="search" placeholder="Reference ya phone (03XXXXXXXXX)">
+        <select id="statusFilter"><option value="">All statuses</option></select>
+        <button onclick="load()">Search</button>
+      </div>
+      <div style="overflow-x:auto"><table id="tbl"></table></div>
+      <p class="muted">Latest 100 orders dikhte hain.</p>
+    </div>
+    <div class="card" id="detail"><p class="muted">Order par click karein.</p></div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FLOW=['placed','confirmed','packing','shipped','out_for_delivery','delivered'];
+const LABEL={placed:'Placed',confirmed:'Confirmed',packing:'Packing',shipped:'Shipped',out_for_delivery:'Out for delivery',delivered:'Delivered',cancelled:'Cancelled'};
+const rs=n=>'Rs '+Number(n||0).toLocaleString('en-PK');
+const IMG={};
+const photo=code=>IMG[code]?'<img src="'+IMG[code]+'" alt="" onerror="this.style.visibility=\'hidden\'">':'';
+let token=sessionStorage.getItem('llAdmin')||'',orders=[],cur=null,curScan=null;
+
+async function api(path,opt={}){
+  const r=await fetch('/api/admin'+path,{...opt,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token,...(opt.headers||{})}});
+  if(r.status===401){logout();throw new Error('Please log in again')}
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||'Something went wrong');
+  return d;
+}
+
+$('loginBtn').onclick=async()=>{
+  $('loginErr').textContent='';
+  try{
+    const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('email').value,password:$('password').value})});
+    const d=await r.json();if(!r.ok)throw new Error(d.error);
+    token=d.token;sessionStorage.setItem('llAdmin',token);start();
+  }catch(e){$('loginErr').textContent=e.message}
+};
+$('password').onkeydown=e=>{if(e.key==='Enter')$('loginBtn').click()};
+function logout(){token='';sessionStorage.removeItem('llAdmin');$('app').hidden=true;$('login').hidden=false}
+function start(){
+  $('login').hidden=true;$('app').hidden=false;
+  $('statusFilter').innerHTML='<option value="">All statuses</option>'+Object.keys(LABEL).map(s=>'<option value="'+s+'">'+LABEL[s]+'</option>').join('');
+  fetch('/api/products').then(r=>r.json()).then(l=>l.forEach(p=>{if(p.image)IMG[p.code]=encodeURI(p.image)})).catch(()=>{}).then(load);
+}
+
+async function load(){
+  const q=new URLSearchParams();
+  if($('statusFilter').value)q.set('status',$('statusFilter').value);
+  if($('search').value.trim())q.set('search',$('search').value.trim());
+  try{orders=await api('/orders?'+q)}catch(e){return alert(e.message)}
+  renderStats();renderList();
+  if(cur){const i=orders.findIndex(o=>o.reference===cur.reference);if(i>=0)show(i)}
+}
+
+function renderStats(){
+  const live=orders.filter(o=>o.status!=='cancelled');
+  const c={};orders.forEach(o=>c[o.status]=(c[o.status]||0)+1);
+  $('stats').innerHTML=
+    '<div class="stat"><b>'+orders.length+'</b><span>Orders</span></div>'+
+    '<div class="stat"><b>'+rs(live.reduce((s,o)=>s+o.total,0))+'</b><span>Sales (not cancelled)</span></div>'+
+    ['placed','packing','shipped','delivered'].map(s=>'<div class="stat"><b>'+(c[s]||0)+'</b><span>'+LABEL[s]+'</span></div>').join('');
+}
+
+function renderList(){
+  $('tbl').innerHTML='<tr><th>Ref</th><th>Date</th><th>Customer</th><th>Designs</th><th>Total</th><th>Status</th></tr>'+
+    (orders.length?orders.map((o,i)=>'<tr class="row'+(cur&&cur.reference===o.reference?' sel':'')+'" onclick="show('+i+')"><td>'+esc(o.reference)+'</td><td>'+new Date(o.createdAt).toLocaleDateString()+'</td><td>'+esc(o.customer.name)+'<br><span class="muted">'+esc(o.customer.city)+'</span></td><td><div class="thumbs">'+o.items.slice(0,4).map(i=>photo(i.code)).join('')+'</div><span class="muted">'+o.items.reduce((n,i)=>n+i.quantity,0)+' set(s)</span></td><td>'+rs(o.total)+'</td><td><span class="badge '+o.status+'">'+LABEL[o.status]+'</span></td></tr>').join('')
+    :'<tr><td colspan="6" class="muted">Koi order nahi mila.</td></tr>');
+}
+
+function summaryText(o){
+  const sizes=curScan&&curScan.nails?'\nNail sizes ('+curScan.status.replace('_',' ')+'): '+curScan.nails.map(n=>n.finger+' '+n.size).join(', '):'';
+  return 'LUSH LENS ORDER '+o.reference+
+    '\nDate: '+new Date(o.createdAt).toLocaleString()+
+    '\nName: '+o.customer.name+'\nPhone: '+o.customer.phone+(o.customer.email?'\nEmail: '+o.customer.email:'')+'\nAddress: '+o.customer.address+', '+o.customer.city+
+    (o.customer.notes?'\nNotes: '+o.customer.notes:'')+
+    '\n\nItems:\n'+o.items.map(i=>'- '+i.category+' / '+i.name+' x'+i.quantity+' = '+rs(i.unitPrice*i.quantity)).join('\n')+
+    '\n\nSubtotal: '+rs(o.subtotal)+(o.shippingFee?'\nShipping: '+rs(o.shippingFee):'')+'\nTOTAL: '+rs(o.total)+'\nPayment: '+o.paymentMethod+sizes;
+}
+
+async function show(i){
+  cur=orders[i];curScan=null;renderList();paint();
+  if(cur.scanPublicId){
+    try{
+      const r=await fetch('/api/scans/'+encodeURIComponent(cur.scanPublicId));
+      if(r.ok){curScan=await r.json();paint()}
+    }catch(e){}
+  }
+}
+
+function paint(){
+  const o=cur,at=FLOW.indexOf(o.status),final=['delivered','cancelled'].includes(o.status);
+  const next=FLOW.filter((s,i)=>i>at).concat(at<FLOW.indexOf('shipped')?['cancelled']:[]);
+  let scanHtml='';
+  if(o.scanPublicId){
+    scanHtml='<h2 style="margin-top:16px">Nail scan</h2>';
+    if(!curScan)scanHtml+='<p class="muted">Loading…</p>';
+    else{
+      scanHtml+='<p class="muted">Status: '+esc(curScan.status.replace('_',' '))+(curScan.issues.length?' · '+esc(curScan.issues.join('; ')):'')+'</p>'+
+      '<div class="row2">'+curScan.nails.map(n=>'<label class="muted">'+esc(n.finger)+' ('+n.widthMm+' mm)<select data-f="'+esc(n.finger)+'">'+[0,1,2,3,4,5,6,7,8,9].map(s=>'<option'+(s===n.size?' selected':'')+'>'+s+'</option>').join('')+'</select></label>').join('')+'</div>'+
+      '<button class="noprint" onclick="saveSizes()">Save sizes &amp; mark verified</button> <button class="alt noprint" onclick="showPhoto()">View photo</button><div id="photo"></div>';
+    }
+  }
+  $('detail').innerHTML=
+    '<h2>'+esc(o.reference)+' <span class="badge '+o.status+'">'+LABEL[o.status]+'</span></h2>'+
+    '<h2 style="margin-top:10px">Ordered designs</h2><div class="items">'+o.items.map(i=>'<div class="it">'+photo(i.code)+'<div><b>'+esc(i.name)+'</b> × '+i.quantity+'<br><span class="muted">'+esc({royal:'Royal Intrigue',nude:'Nude Muse',cherry:'Cherry Luxe'}[i.category]||i.category)+' · '+rs(i.unitPrice)+'</span></div></div>').join('')+'</div>'+
+    '<pre>'+esc(summaryText(o))+'</pre>'+
+    '<div class="noprint"><button onclick="copySummary()">Copy summary</button> <button class="alt" onclick="window.print()">Print</button></div>'+
+    scanHtml+
+    '<h2 style="margin-top:16px" class="noprint">Status history</h2><div class="muted noprint">'+o.statusHistory.map(h=>esc(LABEL[h.status]||h.status)+' · '+new Date(h.at).toLocaleString()+(h.note?' · '+esc(h.note):'')).join('<br>')+'</div>'+
+    (o.courier||o.trackingNumber?'<p class="muted noprint">Courier: '+esc(o.courier||'-')+' · Tracking no: '+esc(o.trackingNumber||'-')+'</p>':'')+
+    (final?'':'<div class="noprint"><h2 style="margin-top:16px">Update status</h2><div class="row2"><select id="newStatus">'+next.map(s=>'<option value="'+s+'">'+LABEL[s]+'</option>').join('')+'</select><input id="note" placeholder="Note (optional)"></div><div class="row2"><input id="courier" placeholder="Courier (e.g. TCS)" value="'+esc(o.courier||'')+'"><input id="trk" placeholder="Tracking number" value="'+esc(o.trackingNumber||'')+'"></div><button onclick="updateStatus()">Update</button> <span id="msg" class="err"></span></div>');
+}
+
+async function updateStatus(){
+  $('msg').textContent='';
+  try{
+    const d=await api('/orders/'+encodeURIComponent(cur.reference)+'/status',{method:'PATCH',body:JSON.stringify({status:$('newStatus').value,note:$('note').value,courier:$('courier').value,trackingNumber:$('trk').value})});
+    await load();
+    const E={sent:'Order confirmed. Confirmation email sent to the customer.',no_email:'Order confirmed. This customer did not give an email, so no email was sent (message them on WhatsApp).',not_configured:'Order confirmed, but email is not set up yet (see EMAIL_USER and EMAIL_APP_PASSWORD in .env).',failed:'Order confirmed, but the email could not be sent. Check the server terminal.',already_sent:'Order confirmed. The email had already been sent.'};
+    if(E[d.emailStatus])alert(E[d.emailStatus]);
+  }catch(e){$('msg').textContent=e.message}
+}
+
+async function saveSizes(){
+  const nails=[...document.querySelectorAll('select[data-f]')].map(s=>({finger:s.dataset.f,size:Number(s.value)}));
+  try{
+    await api('/scans/'+encodeURIComponent(cur.scanPublicId),{method:'PATCH',body:JSON.stringify({nails,verified:true})});
+    const r=await fetch('/api/scans/'+encodeURIComponent(cur.scanPublicId));curScan=await r.json();paint();alert('Sizes saved.');
+  }catch(e){alert(e.message)}
+}
+
+async function showPhoto(){
+  try{
+    const r=await fetch('/api/admin/scans/'+encodeURIComponent(cur.scanPublicId)+'/image',{headers:{Authorization:'Bearer '+token}});
+    if(!r.ok)throw new Error('Photo not found');
+    $('photo').innerHTML='<img class="scan" src="'+URL.createObjectURL(await r.blob())+'" alt="Customer hand photo">';
+  }catch(e){alert(e.message)}
+}
+
+function copySummary(){navigator.clipboard.writeText(summaryText(cur)).then(()=>alert('Copied. WhatsApp ya courier ko paste kar dein.'))}
+
+if(token)start();
+</script>
+</body>
+</html>

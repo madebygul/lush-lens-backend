@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My account | Lush Lens</title><style>body{font-family:system-ui,sans-serif;background:#fbf7f4;color:#332629;margin:0;padding:32px 16px}
+main{max-width:420px;margin:auto;background:#fffdfb;border:1px solid #eadedb;padding:28px}
+h1{font:500 32px Georgia,serif;color:#824956;margin:0 0 16px}
+label{display:block;font-size:12px;font-weight:700;margin:12px 0 4px}
+input,button{width:100%;padding:11px;border:1px solid #eadedb;font:inherit;box-sizing:border-box;background:#fff}
+button{background:#824956;color:#fff;border-color:#824956;cursor:pointer;text-transform:uppercase;letter-spacing:1px;font-size:12px;margin-top:18px}
+#msg{margin-top:14px;font-size:14px;text-align:center}a{color:#824956}.sw{text-align:center;font-size:14px;margin-top:16px}
+main{max-width:640px}.o{border-top:1px solid #eadedb;padding:12px 0;font-size:14px}.b{font-size:11px;padding:2px 8px;border-radius:10px;background:#efd5d6;color:#824956}
+.m{color:#88777a;font-size:12px}button.alt{background:#fff;color:#824956;width:auto;padding:9px 16px;margin:0}</style></head><body><main>
+<h1 id="hi">My account</h1><p class="m" id="info"></p>
+<p><a href="/">Shop</a> · <a href="scan.html">Nail size &amp; try-on</a> · <a href="track.html">Track an order</a></p>
+<h2 style="font:500 22px Georgia,serif">My orders</h2><div id="orders">Loading…</div>
+<p><button class="alt" id="out">Log out</button></p></main>
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t=localStorage.getItem('llToken'),H={Authorization:'Bearer '+t};
+const L={placed:'Placed',confirmed:'Confirmed',packing:'Packing',shipped:'Shipped',out_for_delivery:'Out for delivery',delivered:'Delivered',cancelled:'Cancelled'};
+function out(){localStorage.removeItem('llToken');localStorage.removeItem('llName');location.href='/'}
+document.getElementById('out').onclick=out;
+if(!t)location.href='login.html?next=/account.html';
+else (async()=>{
+  const me=await fetch('/api/auth/me',{headers:H});
+  if(!me.ok){out();return}
+  const u=await me.json();
+  document.getElementById('hi').textContent='Hello, '+u.name;
+  document.getElementById('info').textContent=u.email+' · '+u.phone;
+  const r=await fetch('/api/auth/me/orders',{headers:H}),list=await r.json();
+  document.getElementById('orders').innerHTML=list.length?list.map(o=>'<div class="o"><b>'+esc(o.reference)+'</b> <span class="b">'+esc(L[o.status]||o.status)+'</span><br>'+o.items.map(i=>esc(i.name)+' × '+i.quantity).join(', ')+'<br><span class="m">'+new Date(o.createdAt).toLocaleDateString()+' · Rs '+o.total.toLocaleString('en-PK')+' · <a href="track.html?ref='+encodeURIComponent(o.reference)+'">Track</a></span></div>').join(''):'<p class="m">No orders yet.</p>';
+})();
+</script></body></html>
