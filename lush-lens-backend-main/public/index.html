@@ -1,0 +1,928 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fbf7f4">
+<meta name="description" content="Discover luxury handmade press-on nails by Lush Lens. Elegant, wearable designs for every occasion.">
+<title>Lush Lens | Nails, Refined.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#fbf7f4;--paper:#fffdfb;--pink:#efd5d6;--rose:#bd7e89;
+  --wine:#824956;--ink:#332629;--muted:#88777a;--line:#eadedb;
+  --green:#506c58;--shadow:0 15px 45px rgba(74,43,48,.07);
+  --serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65}
+body.no-scroll{overflow:hidden}
+button,input,select,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+.serif{font-family:var(--serif)}
+.logo-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 10px;
+    padding: 5px;
+    background: #fff;
+    border: 1px solid #e8d5d8;
+}
+
+.logo-mini {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-right: 8px;
+    padding: 3px;
+    background: #fff;
+}
+.announcement{background:var(--wine);color:white;text-align:center;padding:8px 12px;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.nav-wrap{position:sticky;top:0;z-index:15;background:rgba(251,247,244,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav{max-width:1440px;margin:auto;padding:15px 5%;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.logo{font-family:var(--serif);font-size:29px;letter-spacing:-1.3px;color:var(--wine);white-space:nowrap}
+.logo small{display:block;font:9px var(--sans);letter-spacing:4px;text-transform:uppercase;text-align:center;color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:30px;list-style:none}
+.nav-links a{font-size:12px;letter-spacing:1px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--rose)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.icon-btn,.cart-button{border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:42px;padding:9px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:3px}
+.icon-btn{width:42px;padding:0;font-size:20px}
+.cart-button{font-size:12px;letter-spacing:.5px}
+.cart-button:hover,.icon-btn:hover{border-color:var(--wine)}
+.cart-count{min-width:20px;height:20px;padding:0 5px;border-radius:50%;background:var(--wine);color:white;display:inline-grid;place-items:center;font-size:10px}
+.mobile-menu{display:none}
+.section{padding:90px 6%}
+.container{max-width:1320px;margin:auto}
+.kicker{color:var(--rose);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px}
+.section-heading{text-align:center;margin:0 auto 42px}
+.section-heading h2{font:500 clamp(34px,4vw,49px)/1.15 var(--serif);letter-spacing:-1px}
+.section-heading p{margin-top:12px;color:var(--muted);font-size:13px}
+.btn{min-height:46px;padding:13px 23px;border:1px solid var(--wine);border-radius:2px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+.btn-primary{background:var(--wine);color:white}
+.btn-primary:hover{background:#693744}
+.btn-outline{background:transparent;color:var(--wine)}
+.btn-outline:hover{background:var(--wine);color:white}
+.btn-light{background:var(--paper);color:var(--wine);border-color:var(--paper)}
+.btn-light:hover{background:var(--pink);border-color:var(--pink)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.full{width:100%}
+
+/* HERO */
+.hero{min-height:610px;display:grid;grid-template-columns:1fr 1fr;background:#f3e5e1;overflow:hidden}
+.hero-copy{padding:85px 10% 85px 12%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hero h1{font:500 clamp(48px,6vw,78px)/1.04 var(--serif);letter-spacing:-2px}
+.hero h1 em{color:var(--wine);font-weight:400}
+.hero-copy>p{max-width:400px;color:#78676a;font-size:14px;margin:24px 0 28px;line-height:1.9}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin-top:32px;color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.hero-visual{position:relative;min-height:510px;background:#e7c8c7;overflow:hidden}
+.hero-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.hero-placeholder{width:100%;height:100%;min-height:510px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 40%,#fff5ee 0,#e8c9c8 48%,#d6adaf 100%)}
+.hero-placeholder .monogram{font:italic 100px var(--serif);color:#82495655}
+.hero-placeholder span{font-size:10px;letter-spacing:5px;color:var(--wine)}
+.hero-stamp{position:absolute;right:8%;bottom:8%;width:105px;height:105px;border-radius:50%;border:1px solid #ffffffa8;color:white;display:grid;place-items:center;text-align:center;font-size:9px;letter-spacing:2px;text-transform:uppercase;transform:rotate(-10deg);background:#82495635}
+
+/* TRUST STRIP */
+.trust-strip{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);background:var(--paper)}
+.trust-item{text-align:center;padding:22px 10px;border-right:1px solid var(--line)}
+.trust-item:last-child{border:0}
+.trust-item strong{display:block;font:500 18px var(--serif)}
+.trust-item span{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+
+/* COLLECTIONS */
+.collections{background:var(--bg)}
+.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.category-card{background:var(--paper);border:1px solid var(--line);min-width:0}
+.category-cover{height:330px;display:flex;align-items:flex-end;padding:25px;position:relative;overflow:hidden;isolation:isolate}
+.category-cover:before{content:"";position:absolute;inset:0;z-index:-2;transition:transform .6s}
+.category-card:hover .category-cover:before{transform:scale(1.04)}
+.category-cover:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#281a1b88,transparent 65%)}
+.cover-royal:before{background:radial-gradient(ellipse at 30% 25%,#f7e3df,#bd8e9c 60%,#73424e)}
+.cover-nude:before{background:radial-gradient(ellipse at 65% 25%,#fff4e5,#d5b6a0 58%,#9b7869)}
+.cover-cherry:before{background:radial-gradient(ellipse at 40% 25%,#f9d4d1,#bc6976 55%,#682c3b)}
+.cover-letter{position:absolute;top:12px;right:22px;font:italic 105px var(--serif);color:#ffffff4a;line-height:1}
+.cover-label{color:white}
+.cover-label small{display:block;font-size:9px;letter-spacing:3px;text-transform:uppercase}
+.cover-label h3{font:500 32px var(--serif)}
+.category-content{padding:23px}
+.category-content p{color:var(--muted);font-size:12px;margin-bottom:20px}
+.category-content .btn{width:100%}
+
+/* ABOUT */
+.about{background:#f1e2df}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px}
+.about-art{min-height:390px;background:linear-gradient(135deg,#f8efeb,#dfbfc0);display:flex;align-items:center;justify-content:center;text-align:center;position:relative}
+.about-art:before,.about-art:after{content:"";position:absolute;border:1px solid #fff9;width:75%;height:75%}
+.about-art:after{width:65%;height:65%}
+.about-art span{font:italic clamp(50px,7vw,90px) var(--serif);color:var(--wine);z-index:1}
+.about-copy h2{font:500 clamp(35px,4vw,50px)/1.15 var(--serif);margin-bottom:20px}
+.about-copy p{color:#78676a;font-size:13px;margin-bottom:14px;line-height:1.9}
+.about-quote{margin-top:24px;padding-left:18px;border-left:2px solid var(--rose);font:italic 21px/1.5 var(--serif);color:var(--wine)}
+
+/* HOW IT WORKS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.step{padding:26px 20px;text-align:center;border-top:1px solid var(--line)}
+.step-number{font:italic 38px var(--serif);color:var(--rose);margin-bottom:10px}
+.step h3{font:500 24px var(--serif);margin-bottom:8px}
+.step p{font-size:12px;color:var(--muted)}
+
+/* CATEGORY + PRODUCT PAGES */
+.page{display:none;min-height:60vh}
+.page.active{display:block}
+.page-section{padding-top:42px}
+.back-link{display:inline-block;font-size:11px;color:var(--wine);margin-bottom:25px;letter-spacing:.5px}
+.back-link:hover{text-decoration:underline}
+.page-title{font:500 clamp(38px,5vw,55px)/1.15 var(--serif);margin-bottom:8px}
+.page-description{font-size:13px;color:var(--muted)}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:28px 0}
+.search-wrap{flex:1;max-width:420px;position:relative}
+.search-wrap input{width:100%;padding:12px 15px;border:1px solid var(--line);background:var(--paper);border-radius:2px;outline-offset:0}
+.toolbar select{max-width:190px;padding:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:2px}
+.design-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.design-card{background:var(--paper);border:1px solid var(--line);min-width:0;position:relative}
+.product-image{aspect-ratio:4/4.7;position:relative;background:#f1e4e1;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.design-card:hover .product-image img{transform:scale(1.04)}
+.image-fallback{width:100%;height:100%;min-height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:15px;color:var(--wine);background:linear-gradient(135deg,#f7e9e5,#e8cdd0)}
+.image-fallback span{font:italic 24px var(--serif)}
+.image-fallback small{font-size:10px;color:var(--muted);margin-top:6px}
+.wishlist-btn{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid #eadedb;background:#fffdfbea;color:var(--wine);font-size:20px;display:grid;place-items:center;z-index:2}
+.wishlist-btn.saved{background:var(--wine);color:white}
+.product-info{padding:17px}
+.product-category{font-size:9px;color:var(--rose);letter-spacing:1.6px;text-transform:uppercase}
+.product-info h3{font:500 20px var(--serif);margin:5px 0 4px}
+.product-price{font-size:12px;color:var(--wine);font-weight:700;margin:8px 0 14px}
+.product-info .btn{width:100%;min-height:41px;padding:10px}
+.empty-results{grid-column:1/-1;padding:60px 15px;text-align:center;color:var(--muted)}
+.empty-results h3{font:28px var(--serif);color:var(--ink);margin-bottom:8px}
+
+/* PRODUCT DETAILS */
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:start}
+.detail-photo{background:#f1e4e1;aspect-ratio:4/4.6;overflow:hidden;display:grid;place-items:center}
+.detail-photo img{width:100%;height:100%;object-fit:contain}
+.detail-copy{padding:20px 0}
+.detail-copy h1{font:500 clamp(40px,5vw,58px)/1.12 var(--serif);margin:8px 0}
+.detail-description{color:var(--muted);font-size:13px;margin:20px 0;line-height:1.9}
+.detail-price{font-size:21px;color:var(--wine);font-weight:700;margin:20px 0}
+.detail-meta{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:20px 0;font-size:11px;color:var(--muted)}
+.detail-actions{display:flex;gap:10px;flex-wrap:wrap}
+.detail-actions .btn{flex:1;min-width:140px}
+.delivery-note{font-size:11px;color:var(--muted);margin-top:18px}
+
+/* CART DRAWER */
+.overlay{position:fixed;inset:0;background:#2014168a;z-index:29;display:none}
+.overlay.open{display:block}
+.drawer{position:fixed;z-index:30;top:0;right:0;height:100dvh;width:min(450px,100%);background:var(--paper);padding:24px;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .28s ease;box-shadow:var(--shadow)}
+.drawer.open{transform:translateX(0)}
+.cart-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cart-head h2{font:500 29px var(--serif)}
+.close-btn{width:38px;height:38px;border:1px solid var(--line);background:white;font-size:23px}
+.cart-items{overflow:auto;flex:1}
+.cart-item{display:grid;grid-template-columns:80px 1fr auto;gap:13px;padding:17px 0;border-bottom:1px solid var(--line)}
+.cart-thumb{width:80px;height:95px;background:#f1e4e1;overflow:hidden;display:grid;place-items:center;font-size:10px;color:var(--wine)}
+.cart-thumb img{width:100%;height:100%;object-fit:cover}
+.cart-item h3{font:500 18px var(--serif)}
+.cart-item small{font-size:10px;color:var(--muted)}
+.cart-line-price{font-size:12px;font-weight:700;white-space:nowrap}
+.qty-controls{display:flex;align-items:center;gap:12px;margin:9px 0}
+.qty-controls button{width:25px;height:25px;border:1px solid var(--line);background:white}
+.remove-btn{border:0;background:none;color:var(--wine);font-size:10px;text-decoration:underline}
+.cart-foot{border-top:1px solid var(--line);padding-top:17px}
+.cart-total{display:flex;justify-content:space-between;font-weight:700;margin-bottom:13px}
+.cart-foot .btn{width:100%;margin:5px 0}
+.empty-cart{text-align:center;padding:55px 10px;color:var(--muted)}
+.empty-cart span{font-size:34px;color:var(--rose)}
+.empty-cart h3{font:27px var(--serif);color:var(--ink);margin:10px 0}
+
+/* CHECKOUT */
+.checkout-box{max-width:760px;margin:0 auto;background:var(--paper);border:1px solid var(--line);padding:clamp(22px,5vw,45px)}
+.checkout-box h1{font:500 42px var(--serif);margin-bottom:8px}
+.checkout-box>p{font-size:12px;color:var(--muted);margin-bottom:22px}
+.summary-line{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}
+.summary-total{display:flex;justify-content:space-between;padding:17px 0;font-weight:700;color:var(--wine)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.form-field{margin:12px 0}
+.form-field.full-field{grid-column:1/-1}
+.form-field label{display:block;font-size:11px;font-weight:700;margin-bottom:6px}
+.form-field input,.form-field textarea,.form-field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:2px;background:#fffdfb;color:var(--ink);outline-offset:0}
+.form-field textarea{resize:vertical}
+.checkout-note{font-size:11px!important;margin-top:18px!important;line-height:1.7}
+.success-message{display:none;padding:15px;background:#e9f0e8;color:#34533b;font-size:12px;margin-top:15px}
+.success-message.show{display:block}
+
+/* FOOTER */
+footer{background:#342528;color:#f5eae8;padding:55px 6% 22px}
+.footer-inner{max-width:1320px;margin:auto}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:45px;padding-bottom:35px}
+.footer-brand .logo{color:#fff0ee}
+.footer-brand p{font-size:12px;color:#d5c2c3;max-width:300px;margin-top:16px}
+.footer-column h3{font:20px var(--serif);margin-bottom:15px}
+.footer-column a{display:block;font-size:11px;color:#d5c2c3;margin:8px 0}
+.footer-column a:hover{color:white}
+.footer-bottom{border-top:1px solid #ffffff25;padding-top:20px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:10px;color:#c6b1b4}
+.toast{position:fixed;left:50%;bottom:25px;z-index:50;transform:translate(-50%,20px);background:var(--ink);color:white;padding:13px 20px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+
+@media(min-width:1500px){.hero-copy{padding-left:max(12%,calc((100vw - 1320px)/2))}}
+@media(max-width:1000px){.hero-copy{padding:65px 8%}.category-cover{height:270px}.design-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nav-links{gap:18px}}
+@media(max-width:760px){
+  nav{padding:12px 5%;min-height:68px}.logo{font-size:25px}.nav-links{display:none}.mobile-menu{display:inline-flex}
+  .hero{grid-template-columns:1fr}.hero-copy{padding:60px 7% 45px}.hero h1{font-size:clamp(48px,12vw,70px)}
+  .hero-visual,.hero-placeholder{min-height:350px;height:350px}.hero-stamp{width:85px;height:85px}
+  .section{padding:65px 5%}.category-grid{gap:14px}.category-cover{height:220px;padding:15px}
+  .cover-label h3{font-size:25px}.cover-letter{font-size:75px}.category-content{padding:15px}
+  .category-content p{font-size:11px}.category-content .btn{padding:10px 7px;font-size:9px}
+  .about-grid{grid-template-columns:1fr;gap:30px}.about-art{min-height:270px}
+  .steps{gap:10px}.step{padding:20px 8px}.step h3{font-size:20px}.step p{font-size:11px}
+  .design-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .product-info{padding:12px}.product-info h3{font-size:18px}
+  .toolbar{align-items:stretch;flex-direction:column}.search-wrap{max-width:none}
+  .toolbar select{max-width:none;width:100%}.detail-layout{grid-template-columns:1fr;gap:20px}
+  .detail-photo{max-height:580px}.detail-copy{padding:5px 0}
+  .footer-top{grid-template-columns:1fr 1fr;gap:28px}.footer-brand{grid-column:1/-1}
+}
+@media(max-width:430px){
+  .announcement{font-size:8px;letter-spacing:1.2px}.nav-actions{gap:6px}
+  .cart-button{padding:8px 9px;font-size:10px}.icon-btn{width:37px;min-height:39px}
+  .category-cover{height:180px}.cover-label h3{font-size:21px}
+  .category-content p{min-height:52px}.trust-item strong{font-size:15px}
+  .trust-item span{font-size:8px;letter-spacing:.8px}.steps{grid-template-columns:1fr}
+  .step{border-top:1px solid var(--line)}.product-info h3{font-size:17px}
+  .product-info .btn{font-size:9px;letter-spacing:.5px}
+  .form-grid{grid-template-columns:1fr}.form-field.full-field{grid-column:auto}
+  .footer-top{grid-template-columns:1fr 1fr;gap:22px}.footer-column h3{font-size:17px}
+  .cart-item{grid-template-columns:65px 1fr auto;gap:9px}.cart-thumb{width:65px;height:80px}
+  .drawer{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+
+<body>
+<div class="announcement">Thoughtfully designed press-ons · Your next favourite set awaits</div>
+
+<div class="nav-wrap">
+<nav aria-label="Main navigation">
+  <a class="logo" href="#" onclick="home();return false">Lush Lens<small>NAILS, REFINED</small></a>
+  <ul class="nav-links">
+    <li><a href="#home" onclick="home();return true">Home</a></li>
+    <li><a href="#collection" onclick="home();return true">Collections</a></li>
+    <li><a href="#about" onclick="home();return true">Our Story</a></li>
+    <li><a href="#how" onclick="home();return true">How It Works</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="icon-btn" aria-label="View wishlist" title="Wishlist" onclick="openWishlist()">♡</button>
+    <button class="cart-button" onclick="openCart()">Bag <span class="cart-count" id="cartCount">0</span></button>
+    <button class="icon-btn mobile-menu" aria-label="Open collections" onclick="home();document.getElementById('collection').scrollIntoView({behavior:'smooth'})">☰</button>
+  </div>
+</nav>
+</div>
+
+<main id="homePage">
+  <section class="hero" id="home">
+    <div class="hero-copy">
+      <div class="kicker">The Lush Lens Collection</div>
+      <h1>The little detail that makes <em>the whole look.</em></h1>
+      <p>Considered designs. Beautiful details. Nails that bring your look together, whether it’s an ordinary day or a moment worth dressing up for.</p>
+      <div class="hero-actions">
+        <a href="#collection" class="btn btn-primary">Explore the collection ↗</a>
+        <a href="#about" class="btn btn-outline">Discover our story</a>
+      </div>
+      <div class="hero-note">Your style, your moment, your nails.</div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-placeholder">
+        <div ><div class="monogram">LL</div></div>
+        <span>LUSH LENS · PRESS-ON NAILS</span>
+      </div>
+      <div class="hero-stamp">Made for<br>your moments</div>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <div class="trust-item"><strong>Three edits</strong><span>Find your signature style</span></div>
+    <div class="trust-item"><strong>Made to stand out</strong><span>Details worth noticing</span></div>
+    <div class="trust-item"><strong>Wear your way</strong><span>Style on your schedule</span></div>
+  </div>
+
+  <section class="section collections" id="collection">
+    <div class="container">
+      <div class="section-heading">
+        <div class="kicker">The collections</div>
+        <h2>A set for every side of you.</h2>
+        <p>Three distinct moods. Thirty designs to discover.</p>
+      </div>
+      <div class="category-grid">
+        <article class="category-card">
+          <div class="category-cover cover-royal">
+            <span class="cover-letter">R</span>
+            <div class="cover-label"><small>01 · The statement edit</small><h3>Royal Intrigue</h3></div>
+          </div>
+          <div class="category-content">
+            <p>Intricate details, distinctive designs and a little extra drama.</p>
+            <button class="btn btn-outline" onclick="openCategory('royal')">Discover the edit ↗</button>
+          </div>
+        </article>
+        <article class="category-card">
+          <div class="category-cover cover-nude">
+            <span class="cover-letter">N</span>
+            <div class="cover-label"><small>02 · The everyday edit</small><h3>Nude Muse</h3></div>
+          </div>
+          <div class="category-content">
+            <p>Understated elegance, soft tones and effortless polish.</p>
+            <button class="btn btn-outline" onclick="openCategory('nude')">Discover the edit ↗</button>
+          </div>
+        </article>
+        <article class="category-card">
+          <div class="category-cover cover-cherry">
+            <span class="cover-letter">C</span>
+            <div class="cover-label"><small>03 · The bold edit</small><h3>Cherry Luxe</h3></div>
+          </div>
+          <div class="category-content">
+            <p>Rich reds, confident colour and looks that turn heads.</p>
+            <button class="btn btn-outline" onclick="openCategory('cherry')">Discover the edit ↗</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" style="background:#f1e2df">
+    <div class="container about-grid">
+      <div class="about-art"><span>Lush Lens</span></div>
+      <div class="about-copy">
+        <div class="kicker">A little about us</div>
+        <h2>Beautiful nails.<br>On your own terms.</h2>
+        <p>At Lush Lens, we believe the smallest details can make the biggest difference. A thoughtful nail design can change the feel of an outfit, add confidence to a simple look, and make an ordinary day feel a little more special.</p>
+        <p>Our press-on collections bring together different moods and styles, from subtle everyday elegance to intricate statement sets. Explore the designs, find the ones that feel like you, and make them part of your next look.</p>
+        <div class="about-quote">“The right nails don't just finish an outfit. They pull the whole look together.”</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-heading">
+        <div class="kicker">A simple little ritual</div>
+        <h2>Your set, your way.</h2>
+        <p>Finding your next favourite look is easy.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-number">01</div><h3>Discover</h3><p>Explore the collections and find a design that feels like you.</p></div>
+        <div class="step"><div class="step-number">02</div><h3>Make it yours</h3><p>Add your favourites to your bag and prepare your order.</p></div>
+        <div class="step"><div class="step-number">03</div><h3>Wear the moment</h3><p>Style your set and bring your whole look together.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#f1e2df">
+    <div class="container section-heading">
+      <div class="kicker">Find your next favourite</div>
+      <h2>Good style is in the details.</h2>
+      <p>Explore the edits and find a set that speaks your language.</p>
+      <a href="#collection" class="btn btn-primary" style="margin-top:24px">Shop all collections ↗</a>
+    </div>
+  </section>
+</main>
+
+<main id="categoryPage" class="page">
+  <section class="section page-section">
+    <div class="container">
+      <a class="back-link" href="#" onclick="home();return false">← Back to collections</a>
+      <div class="kicker" id="categoryKicker">THE COLLECTION</div>
+      <h1 class="page-title" id="categoryTitle"></h1>
+      <p class="page-description" id="categoryDescription"></p>
+      <div class="toolbar">
+        <div class="search-wrap"><input id="productSearch" type="search" placeholder="Search designs..." aria-label="Search designs" oninput="renderProducts()"></div>
+        <select id="productSort" aria-label="Sort designs" onchange="renderProducts()">
+          <option value="default">Sort: Featured</option>
+          <option value="name">Name: A–Z</option>
+          <option value="price-low">Price: Low to high</option>
+          <option value="price-high">Price: High to low</option>
+        </select>
+      </div>
+      <div class="design-grid" id="designGrid"></div>
+    </div>
+  </section>
+</main>
+
+<main id="detailPage" class="page">
+  <section class="section page-section">
+    <div class="container">
+      <a class="back-link" href="#" onclick="backToCategory();return false">← Back to designs</a>
+      <div class="detail-layout">
+        <div class="detail-photo" id="detailPhoto"></div>
+        <div class="detail-copy">
+          <div class="kicker" id="detailCategory"></div>
+          <h1 id="detailName"></h1>
+          <div class="detail-price" id="detailPrice"></div>
+          <p class="detail-description">A considered design for bringing your whole look together. Explore this set, save it to your wishlist, or add it to your bag while you decide on your next favourite.</p>
+          <div class="detail-meta">LUSH LENS · PRESS-ON NAIL COLLECTION</div>
+          <div class="detail-actions">
+            <button class="btn btn-primary" onclick="addCurrent()">Add to bag</button>
+            <button class="btn btn-outline" onclick="buyCurrent()">Buy now</button>
+            <button class="btn btn-outline" id="detailWishlist" onclick="toggleWishlist(currentProduct && currentProduct.id)">♡ Save</button>
+          </div>
+          <p class="delivery-note">Delivery and payment details can be confirmed when your ordering process is connected.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="wishlistPage" class="page">
+  <section class="section page-section">
+    <div class="container">
+      <a class="back-link" href="#" onclick="home();return false">← Back to collections</a>
+      <div class="kicker">Your saved designs</div>
+      <h1 class="page-title">The wishlist.</h1>
+      <p class="page-description">Keep the designs you love in one place.</p>
+      <div class="design-grid" id="wishlistGrid" style="margin-top:30px"></div>
+    </div>
+  </section>
+</main>
+
+<main id="checkoutPage" class="page">
+  <section class="section page-section">
+    <div class="container">
+      <a class="back-link" href="#" onclick="home();return false">← Continue shopping</a>
+      <div class="checkout-box">
+        <div class="kicker">Almost yours</div>
+        <h1>Your order.</h1>
+        <p>Review your selected designs and enter your delivery details.</p>
+        <div id="checkoutSummary"></div>
+        <form id="checkoutForm">
+          <div class="form-grid">
+            <div class="form-field"><label for="customerName">Full name *</label><input id="customerName" name="name" autocomplete="name" required></div>
+            <div class="form-field"><label for="customerPhone">Phone number *</label><input id="customerPhone" name="phone" type="tel" autocomplete="tel" placeholder="03XXXXXXXXX" required></div>
+            <div class="form-field full-field"><label for="customerAddress">Complete delivery address *</label><textarea id="customerAddress" name="address" rows="3" autocomplete="street-address" required></textarea></div>
+            <div class="form-field"><label for="customerCity">City *</label><input id="customerCity" name="city" autocomplete="address-level2" required></div>
+            <div class="form-field"><label for="paymentMethod">Payment preference</label><select id="paymentMethod" name="payment"><option>Cash on Delivery</option><option>Bank transfer</option></select></div>
+            <div class="form-field full-field"><label for="orderNotes">Order notes (optional)</label><textarea id="orderNotes" name="notes" rows="2" placeholder="Any additional details..."></textarea></div>
+          </div>
+          <button class="btn btn-primary full" type="submit">Prepare order summary ↗</button>
+        </form>
+        <div id="orderMessage" class="success-message" role="status"></div>
+        <p class="checkout-note">Please note: this website currently prepares an order summary on your device. It does not send orders, collect payments, or notify the seller. Connect a real ordering service before accepting customer orders.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag" aria-modal="true" role="dialog">
+  <div class="cart-head">
+    <h2>Your bag <span style="font:12px var(--sans);color:var(--muted)" id="cartItemCount"></span></h2>
+    <button class="close-btn" aria-label="Close cart" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Subtotal</span><span id="cartTotal">Rs 0</span></div>
+    <button class="btn btn-primary" onclick="checkout()">Continue to checkout ↗</button>
+    <button class="btn btn-outline" onclick="continueShopping()">Continue browsing</button>
+  </div>
+</aside>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="#" onclick="home();return false">Lush Lens<small style="color:#d5c2c3">NAILS, REFINED</small></a>
+        <p>Thoughtfully chosen designs for the details that make a look your own.</p>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <a href="#collection" onclick="home();return true">All collections</a>
+        <a href="#" onclick="openCategory('royal');return false">Royal Intrigue</a>
+        <a href="#" onclick="openCategory('nude');return false">Nude Muse</a>
+        <a href="#" onclick="openCategory('cherry');return false">Cherry Luxe</a>
+      </div>
+      <div class="footer-column">
+        <h3>Your Lush Lens</h3>
+        <a href="#about" onclick="home();return true">Our story</a>
+        <a href="#how" onclick="home();return true">How it works</a>
+        <a href="#" onclick="openWishlist();return false">Saved designs</a>
+        <a href="#" onclick="openCart();return false">Your shopping bag</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Lush Lens. All rights reserved.</span><span>Made for your moments.</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+const categories = {
+  royal: {name:"Royal Intrigue",style:"cover-royal"},
+  nude: {name:"Nude Muse",style:"cover-nude"},
+  cherry: {name:"Cherry Luxe",style:"cover-cherry"}
+};
+
+const royalImages = [
+  "royal intrigue/WhatsApp Image 2026-10-20 at 2.40.55 PM.jpeg",
+  "royal intrigue/WhatsApp Image 2026-10-20 at 2.40.55 PM (1).jpeg",
+  "royal intrigue/WhatsApp Image 2026-10-20 at 2.40.55 PM (2).jpeg",
+  "royal intrigue/WhatsApp Image 2026-10-20 at 2.40.55 PM (3).jpeg",
+  "royal intrigue/WhatsApp Image 2026-10-20 at 2.40.54 PM.jpeg",
+  "royal intrigue/WhatsApp Image 2026-10-20 at 2.40.54 PM (1).jpeg",
+  "royal intrigue/WhatsApp Image 2026-10-20 at 2.40.53 PM.jpeg",
+  "royal intrigue/WhatsApp Image 2026-10-20 at 2.40.53 PM (1).jpeg",
+  "royal intrigue/WhatsApp Image 2026-10-20 at 2.40.53 PM (2).jpeg",
+  "royal intrigue/WhatsApp Image 2026-10-20 at 2.43.05 PM.jpeg"
+];
+
+const nudeImages = [
+  "nude muse/WhatsApp Image 2026-10-20 at 12.49.32 PM.jpeg",
+  "nude muse/WhatsApp Image 2026-10-20 at 12.40.55 PM.jpeg",
+  "nude muse/WhatsApp Image 2026-10-20 at 12.40.56 PM.jpeg",
+  "nude muse/WhatsApp Image 2026-10-20 at 12.40.56 PM (1).jpeg",
+  "nude muse/WhatsApp Image 2026-10-20 at 12.40.38 PM.jpeg",
+  "nude muse/WhatsApp Image 2026-10-20 at 12.40.38 PM (1).jpeg",
+  "nude muse/WhatsApp Image 2026-10-20 at 12.40.37 PM.jpeg",
+  "nude muse/WhatsApp Image 2026-10-20 at 12.40.37 PM (1).jpeg",
+  "nude muse/WhatsApp Image 2026-10-20 at 12.40.37 PM (2).jpeg",
+  "nude muse/WhatsApp Image 2026-10-20 at 12.40.36 PM.jpeg"
+];
+
+const cherryImages = [
+  "cherry luxe/WhatsApp Image 2026-10-20 at 2.25.04 PM (2).jpeg",
+  "cherry luxe/WhatsApp Image 2026-10-20 at 2.25.05 PM.jpeg",
+  "cherry luxe/WhatsApp Image 2026-10-20 at 2.25.05 PM (1).jpeg",
+  "cherry luxe/WhatsApp Image 2026-10-20 at 2.25.05 PM (2).jpeg",
+  "cherry luxe/WhatsApp Image 2026-10-20 at 2.25.06 PM.jpeg",
+  "cherry luxe/WhatsApp Image 2026-10-20 at 2.25.06 PM (1).jpeg",
+  "cherry luxe/WhatsApp Image 2026-10-20 at 2.27.20 PM.jpeg",
+  "cherry luxe/WhatsApp Image 2026-10-20 at 2.25.03 PM.jpeg",
+  "cherry luxe/WhatsApp Image 2026-10-20 at 2.25.04 PM.jpeg",
+  "cherry luxe/WhatsApp Image 2026-10-20 at 2.25.04 PM (1).jpeg"
+];
+
+/* Each number is the price of the matching design number. */
+const prices = {
+  royal:  [2500, 1800, 1500, 1400, 1500, 1300, 1400, 1600, 1300, 1450],
+  nude:   [1200, 1400, 1700, 1400, 1700, 1500, 1500, 1200, 1400, 1300],
+  cherry: [1300, 1400, 1600, 1500, 1500, 1900, 1800, 1200, 1400, 1400]
+};
+
+const imageLists = {
+  royal: royalImages,
+  nude: nudeImages,
+  cherry: cherryImages
+};
+
+const products = [];
+Object.keys(categories).forEach(category => {
+  for (let i = 1; i <= 10; i++) {
+    products.push({
+      id: category + "-" + i,
+      category,
+      name: "Design " + i,
+      price: prices[category][i - 1],
+      image: imageLists[category][i - 1] || ""
+    });
+  }
+});
+
+let currentCategory = "royal";
+let currentProduct = null;
+let cart = [];
+let wishlist = [];
+let toastTimer;
+
+function loadStored(key, fallback) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || "null");
+    return value === null ? fallback : value;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+cart = loadStored("lushLensCart", []);
+wishlist = loadStored("lushLensWishlist", []);
+if (!Array.isArray(cart)) cart = [];
+if (!Array.isArray(wishlist)) wishlist = [];
+
+const money = n => "Rs " + Number(n || 0).toLocaleString("en-PK");
+const getProduct = id => products.find(p => p.id === id);
+const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[c]));
+
+function notify(message) {
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function saveState() {
+  try {
+    localStorage.setItem("lushLensCart", JSON.stringify(cart));
+    localStorage.setItem("lushLensWishlist", JSON.stringify(wishlist));
+  } catch (e) {}
+  renderCart();
+}
+
+function showPage(id) {
+  ["homePage", "categoryPage", "detailPage", "wishlistPage", "checkoutPage"].forEach(page => {
+    const el = document.getElementById(page);
+    el.classList.toggle("active", page === id);
+    if (page === "homePage") el.style.display = page === id ? "block" : "none";
+  });
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function home() {
+  closeCart();
+  showPage("homePage");
+}
+
+function openCategory(key) {
+  if (!categories[key]) return;
+  currentCategory = key;
+  document.getElementById("categoryTitle").textContent = categories[key].name;
+  document.getElementById("categoryKicker").textContent = "THE " + categories[key].name.toUpperCase() + " EDIT";
+  document.getElementById("categoryDescription").textContent =
+    "Explore all ten designs in " + categories[key].name + ". Find the one that feels like you.";
+  document.getElementById("productSearch").value = "";
+  document.getElementById("productSort").value = "default";
+  renderProducts();
+  showPage("categoryPage");
+}
+
+function productCard(p) {
+  const saved = wishlist.includes(p.id);
+  const image = p.image
+    ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><div class="image-fallback" hidden><span>${escapeHTML(p.name)}</span><small>Add your product photo</small></div>`
+    : `<div class="image-fallback"><span>${escapeHTML(p.name)}</span><small>Add your product photo</small></div>`;
+
+  return `<article class="design-card">
+    <div class="product-image">
+      ${image}
+      <button class="wishlist-btn ${saved ? "saved" : ""}" aria-label="${saved ? "Remove from" : "Add to"} wishlist" title="Wishlist" onclick="toggleWishlist('${p.id}')">${saved ? "♥" : "♡"}</button>
+    </div>
+    <div class="product-info">
+      <div class="product-category">${escapeHTML(categories[p.category].name)}</div>
+      <h3>${escapeHTML(p.name)}</h3>
+      <div class="product-price">${money(p.price)}</div>
+      <button class="btn btn-outline" onclick="openProduct('${p.id}')">View design ↗</button>
+    </div>
+  </article>`;
+}
+
+function renderProducts() {
+  const grid = document.getElementById("designGrid");
+  const term = document.getElementById("productSearch").value.trim().toLowerCase();
+  const sort = document.getElementById("productSort").value;
+
+  let list = products.filter(p =>
+    p.category === currentCategory &&
+    (p.name.toLowerCase().includes(term) || categories[p.category].name.toLowerCase().includes(term))
+  );
+
+  if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+  if (sort === "price-low") list.sort((a, b) => a.price - b.price);
+  if (sort === "price-high") list.sort((a, b) => b.price - a.price);
+
+  grid.innerHTML = list.length
+    ? list.map(productCard).join("")
+    : `<div class="empty-results"><h3>No designs found</h3><p>Try another search term.</p></div>`;
+}
+
+function openProduct(id) {
+  currentProduct = getProduct(id);
+  if (!currentProduct) return;
+  currentCategory = currentProduct.category;
+
+  document.getElementById("detailCategory").textContent = categories[currentCategory].name;
+  document.getElementById("detailName").textContent = currentProduct.name;
+  document.getElementById("detailPrice").textContent = money(currentProduct.price);
+
+  const photo = document.getElementById("detailPhoto");
+  if (currentProduct.image) {
+    photo.innerHTML = `<img src="${escapeHTML(currentProduct.image)}" alt="${escapeHTML(currentProduct.name)}" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><div class="image-fallback" hidden><span>${escapeHTML(currentProduct.name)}</span><small>Check the image filename</small></div>`;
+  } else {
+    photo.innerHTML = `<div class="image-fallback"><span>${escapeHTML(currentProduct.name)}</span><small>Add your product photo</small></div>`;
+  }
+
+  updateDetailWishlistButton();
+  showPage("detailPage");
+}
+
+function backToCategory() { openCategory(currentCategory); }
+function addCurrent() { if (currentProduct) addToCart(currentProduct.id); }
+
+function buyCurrent() {
+  if (!currentProduct) return;
+  addToCart(currentProduct.id, false);
+  checkout();
+}
+
+function toggleWishlist(id) {
+  if (!id) return;
+  if (wishlist.includes(id)) {
+    wishlist = wishlist.filter(x => x !== id);
+    notify("Removed from your wishlist.");
+  } else {
+    wishlist.push(id);
+    notify("Saved to your wishlist ♥");
+  }
+  saveState();
+  if (document.getElementById("categoryPage").classList.contains("active")) renderProducts();
+  if (document.getElementById("wishlistPage").classList.contains("active")) renderWishlist();
+  updateDetailWishlistButton();
+}
+
+function updateDetailWishlistButton() {
+  if (!currentProduct) return;
+  const button = document.getElementById("detailWishlist");
+  const saved = wishlist.includes(currentProduct.id);
+  button.textContent = saved ? "♥ Saved" : "♡ Save";
+  button.setAttribute("aria-pressed", String(saved));
+}
+
+function openWishlist() {
+  closeCart();
+  renderWishlist();
+  showPage("wishlistPage");
+}
+
+function renderWishlist() {
+  const grid = document.getElementById("wishlistGrid");
+  const list = wishlist.map(getProduct).filter(Boolean);
+  grid.innerHTML = list.length
+    ? list.map(productCard).join("")
+    : `<div class="empty-results"><h3>Your wishlist is waiting.</h3><p>Tap the heart on any design to save it here.</p><button class="btn btn-primary" style="margin-top:18px" onclick="openCategory('royal')">Explore designs</button></div>`;
+}
+
+function addToCart(id, openDrawerAfter = true) {
+  const product = getProduct(id);
+  if (!product) return;
+  const item = cart.find(x => x.id === id);
+  if (item) item.quantity++;
+  else cart.push({id, quantity: 1});
+  saveState();
+  notify(product.name + " added to your bag.");
+  if (openDrawerAfter) openCart();
+}
+
+function removeItem(id) {
+  cart = cart.filter(x => x.id !== id);
+  saveState();
+}
+
+function quantity(id, change) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
+  item.quantity += change;
+  if (item.quantity <= 0) cart = cart.filter(x => x.id !== id);
+  saveState();
+}
+
+function total() {
+  return cart.reduce((sum, item) => {
+    const p = getProduct(item.id);
+    return sum + (p ? p.price * item.quantity : 0);
+  }, 0);
+}
+
+function renderCart() {
+  document.getElementById("cartCount").textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+  document.getElementById("cartItemCount").textContent = cart.length
+    ? "(" + cart.reduce((sum, item) => sum + item.quantity, 0) + ")" : "";
+
+  const box = document.getElementById("cartItems");
+  if (!cart.length) {
+    box.innerHTML = `<div class="empty-cart"><span>♡</span><h3>Your bag is empty.</h3><p>Find a set that feels like you.</p><button class="btn btn-outline" style="margin-top:20px" onclick="continueShopping()">Explore collections</button></div>`;
+  } else {
+    box.innerHTML = cart.map(item => {
+      const p = getProduct(item.id);
+      if (!p) return "";
+      const thumb = p.image
+        ? `<img src="${escapeHTML(p.image)}" alt="" onerror="this.style.display='none'">`
+        : escapeHTML(p.name);
+      return `<div class="cart-item">
+        <div class="cart-thumb">${thumb}</div>
+        <div>
+          <h3>${escapeHTML(p.name)}</h3>
+          <small>${escapeHTML(categories[p.category].name)}</small>
+          <div class="qty-controls">
+            <button aria-label="Decrease quantity" onclick="quantity('${p.id}',-1)">−</button>
+            <span>${item.quantity}</span>
+            <button aria-label="Increase quantity" onclick="quantity('${p.id}',1)">+</button>
+          </div>
+          <button class="remove-btn" onclick="removeItem('${p.id}')">Remove</button>
+        </div>
+        <div class="cart-line-price">${money(p.price * item.quantity)}</div>
+      </div>`;
+    }).join("");
+  }
+  document.getElementById("cartTotal").textContent = money(total());
+}
+
+function openCart() {
+  document.getElementById("overlay").classList.add("open");
+  document.getElementById("drawer").classList.add("open");
+  document.body.classList.add("no-scroll");
+}
+
+function closeCart() {
+  document.getElementById("overlay").classList.remove("open");
+  document.getElementById("drawer").classList.remove("open");
+  document.body.classList.remove("no-scroll");
+}
+
+function continueShopping() {
+  closeCart();
+  home();
+  document.getElementById("collection").scrollIntoView({behavior: "smooth"});
+}
+
+function checkout() {
+  if (!cart.length) {
+    notify("Your bag is empty.");
+    return;
+  }
+  closeCart();
+  const summary = document.getElementById("checkoutSummary");
+  summary.innerHTML = cart.map(item => {
+    const p = getProduct(item.id);
+    if (!p) return "";
+    return `<div class="summary-line"><span>${escapeHTML(categories[p.category].name)} · ${escapeHTML(p.name)} × ${item.quantity}</span><strong>${money(p.price * item.quantity)}</strong></div>`;
+  }).join("") + `<div class="summary-total"><span>Subtotal</span><span>${money(total())}</span></div>`;
+  document.getElementById("orderMessage").classList.remove("show");
+  showPage("checkoutPage");
+}
+
+document.getElementById("checkoutForm").addEventListener("submit", event => {
+  event.preventDefault();
+  if (!cart.length) {
+    notify("Your bag is empty.");
+    return;
+  }
+
+  const form = new FormData(event.currentTarget);
+  const order = {
+    reference: "LL-" + Date.now().toString().slice(-8),
+    customer: {
+      name: form.get("name"),
+      phone: form.get("phone"),
+      address: form.get("address"),
+      city: form.get("city"),
+      payment: form.get("payment"),
+      notes: form.get("notes")
+    },
+    items: cart.map(item => {
+      const p = getProduct(item.id);
+      return {
+        id: item.id,
+        name: p.name,
+        category: categories[p.category].name,
+        quantity: item.quantity,
+        unitPrice: p.price,
+        subtotal: p.price * item.quantity
+      };
+    }),
+    total: total()
+  };
+
+  try {
+    localStorage.setItem("lushLensLastOrder", JSON.stringify(order));
+  } catch (e) {}
+
+  const message = document.getElementById("orderMessage");
+  message.innerHTML = `<strong>Order summary prepared · ${escapeHTML(order.reference)}</strong><br>Your order details have been saved as a draft in this browser only. The seller has not received your order. Connect an order service or backend to accept real orders.`;
+  message.classList.add("show");
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeCart();
+});
+
+renderCart();
+showPage("homePage");
+</script>
+<script src="lushlens-api.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track your order | Lush Lens</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#fbf7f4;color:#332629;margin:0;padding:32px 16px}
+main{max-width:520px;margin:auto;background:#fffdfb;border:1px solid #eadedb;padding:28px}
+h1{font:500 34px Georgia,serif;color:#824956;margin:0 0 16px}
+input,button{width:100%;padding:12px;margin:6px 0;border:1px solid #eadedb;font:inherit;box-sizing:border-box}
+button{background:#824956;color:#fff;border-color:#824956;cursor:pointer;text-transform:uppercase;letter-spacing:1px;font-size:12px}
+ol{list-style:none;padding:0;margin:22px 0 0}li{padding:8px 0 8px 28px;position:relative;color:#88777a}
+li:before{content:"";position:absolute;left:4px;top:14px;width:12px;height:12px;border-radius:50%;border:2px solid #eadedb;background:#fff}
+li.done{color:#332629}li.done:before{background:#824956;border-color:#824956}li.now{font-weight:700}
+.err{color:#a33;margin-top:10px}small{color:#88777a;display:block}a{color:#824956}
+</style></head><body><main>
+<h1>Track your order</h1>
+<input id="ref" placeholder="Order reference (LL-XXXXXXXX)"><input id="phone" type="tel" placeholder="Phone used at checkout (03XXXXXXXXX)">
+<button id="go">Track</button><div id="out"></div>
+<p><a href="/">← Back to shop</a></p></main>
+<script>
+const LABEL={placed:'Order placed',confirmed:'Confirmed',packing:'Packing',shipped:'Shipped',out_for_delivery:'Out for delivery',delivered:'Delivered'};
+const FLOW=Object.keys(LABEL),out=document.getElementById('out'),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const q=new URLSearchParams(location.search);if(q.get('ref'))document.getElementById('ref').value=q.get('ref');if(q.get('phone'))document.getElementById('phone').value=q.get('phone');
+document.getElementById('go').onclick=async()=>{
+  out.innerHTML='';
+  const R=document.getElementById('ref').value.trim(),P=document.getElementById('phone').value.trim();
+  if(!R||!P){out.innerHTML='<div class="err">Please enter BOTH the order reference and the phone number used at checkout.</div>';return}
+  const r=await fetch('/api/orders/track/'+encodeURIComponent(R)+'?phone='+encodeURIComponent(P));
+  const d=await r.json();
+  if(!r.ok){out.innerHTML='<div class="err">'+esc(d.error)+'</div>';return}
+  if(d.status==='cancelled'){out.innerHTML='<p class="err">This order was cancelled.</p>';return}
+  const at=FLOW.indexOf(d.status);
+  out.innerHTML='<p>Order <b>'+esc(d.reference)+'</b> · Rs '+d.total.toLocaleString('en-PK')+'</p>'+
+   (d.courier||d.trackingNumber?'<p>Courier: '+esc(d.courier||'-')+' · Tracking no: '+esc(d.trackingNumber||'-')+'</p>':'')+
+   '<ol>'+FLOW.map((s,i)=>{const h=d.statusHistory.filter(x=>x.status===s).pop();
+     return '<li class="'+(i<at?'done':i===at?'done now':'')+'">'+LABEL[s]+(h?'<small>'+new Date(h.at).toLocaleString()+(h.note?' · '+esc(h.note):'')+'</small>':'')+'</li>'}).join('')+'</ol>';
+};
+</script></body></html>

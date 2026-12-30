@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nail size & try-on | Lush Lens</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#fbf7f4;color:#332629;margin:0;padding:24px 14px}
+main{max-width:760px;margin:auto}h1{font:500 34px Georgia,serif;color:#824956}h2{font:500 22px Georgia,serif;margin-top:28px}
+.box{background:#fffdfb;border:1px solid #eadedb;padding:18px;margin:14px 0}
+button,select,input{font:inherit;padding:11px;border:1px solid #eadedb;background:#fff}
+button{background:#824956;color:#fff;border-color:#824956;cursor:pointer}button:disabled{opacity:.5}
+canvas{max-width:100%;border:1px solid #eadedb;background:#fff}
+table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1px solid #eadedb;text-align:left;font-size:14px}
+.warn{color:#a35a00}.err{color:#a33}ol{padding-left:20px;color:#6a5a5d;font-size:14px}a{color:#824956}
+.designs{display:flex;gap:8px;overflow-x:auto;padding:6px 0}.designs img{height:84px;border:2px solid transparent;cursor:pointer}.designs img.on{border-color:#824956}
+</style></head><body><main>
+<h1>Find your size & try designs on</h1>
+<div class="box"><ol>
+<li>Place your hand flat on a table, fingers together, in good light.</li>
+<li>Put <b>one coin</b> (Rs 10, Rs 5, Rs 2 or Re 1) flat on the table right next to your fingers (not on top, not tilted). A bigger coin like the Rs 10 gives the most accurate sizes.</li>
+<li>Take the photo from straight above, all five nails and the whole coin in view, no blur.</li></ol>
+<p><label>Which coin did you use? <select id="coin"><option value="">Choose a coin…</option><option value="rs10">Rs 10 coin (yellow)</option><option value="rs5_new">Rs 5 coin (newer, small)</option><option value="rs5_old">Rs 5 coin (older, bigger)</option><option value="rs2">Rs 2 coin (white, light)</option><option value="rs1">Re 1 coin (white, light)</option></select></label></p>
+<input type="file" id="file" accept="image/*"> <input id="phone" type="tel" placeholder="Phone (optional)">
+<button id="scan">Measure my nails</button><div id="status"></div></div>
+<div id="result" hidden>
+ <div class="box"><table id="tbl"></table><p id="note"></p></div>
+ <h2>Try a design on your hand</h2>
+ <div class="box"><select id="cat"><option value="royal">Royal Intrigue</option><option value="nude">Nude Muse</option><option value="cherry">Cherry Luxe</option></select>
+ <div class="designs" id="designs"></div><canvas id="cv"></canvas>
+ <p><small>Preview only: colours and fit on your real nails may differ slightly.</small></p>
+ <button id="use">Use these sizes for my order</button> <a href="/">Back to shop</a></div></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COIN_FALLBACK=[{key:'rs10',label:'Rs 10 coin (yellow)'},{key:'rs5_new',label:'Rs 5 coin (newer, small)'},{key:'rs5_old',label:'Rs 5 coin (older, bigger)'},{key:'rs2',label:'Rs 2 coin (white, light)'},{key:'rs1',label:'Re 1 coin (white, light)'}];
+function fillCoins(l){const keep=$('coin').value;$('coin').innerHTML='<option value="">Choose a coin…</option>'+l.map(c=>'<option value="'+c.key+'">'+esc(c.label)+'</option>').join('');$('coin').value=keep}
+fillCoins(COIN_FALLBACK);
+fetch('/api/scans/coins').then(r=>r.ok?r.json():null).then(l=>{if(Array.isArray(l)&&l.length)fillCoins(l)}).catch(()=>{});
+let handImg=null,scanData=null,products=[],chosenImg=null;
+
+// Re-encode through a canvas: fixes phone rotation (EXIF) and shrinks the upload
+function normalize(file){return new Promise((ok,bad)=>{const u=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?ok({blob:b,img:c}):bad(),'image/jpeg',.9)};im.onerror=bad;im.src=u})}
+
+$('scan').onclick=async()=>{
+  if(!$('file').files[0])return $('status').innerHTML='<p class="err">Choose a photo first.</p>';
+  if(!$('coin').value)return $('status').innerHTML='<p class="err">Please choose which coin you used.</p>';
+  $('scan').disabled=true;$('status').textContent='Measuring… this can take up to 30 seconds.';
+  try{
+    const {blob,img}=await normalize($('file').files[0]);handImg=img;
+    const fd=new FormData();fd.append('photo',blob,'hand.jpg');fd.append('coin',$('coin').value);if($('phone').value)fd.append('phone',$('phone').value);
+    const r=await fetch('/api/scans',{method:'POST',body:fd}),d=await r.json().catch(()=>({error:'The server is busy or returned an error ('+r.status+'). Please wait a minute and try again.'}));
+    if(!r.ok)throw new Error(d.error);
+    scanData=d;sessionStorage.setItem('lushLensScanId',d.scanId);showResult();
+  }catch(e){$('status').innerHTML='<p class="err">'+esc(e.message||'Something went wrong')+'</p>'}
+  $('scan').disabled=false;
+};
+
+function showResult(){
+  $('status').textContent='';$('result').hidden=false;
+  $('tbl').innerHTML='<tr><th>Finger</th><th>Width</th><th>Size</th></tr>'+scanData.nails.map(n=>'<tr><td>'+n.finger+'</td><td>'+n.widthMm+' mm</td><td>'+n.size+(n.borderline?' <span class="warn">(or '+n.altSize+')</span>':'')+'</td></tr>').join('');
+  $('note').innerHTML=(scanData.status==='needs_retake'?'<span class="err">We could not measure enough nails. Please retake the photo. </span>':'Our team double-checks your photo before your set is made. ')+(scanData.issues.length?'<span class="warn">Notes: '+scanData.issues.map(esc).join('; ')+'</span>':'');
+  loadDesigns();draw();
+}
+async function loadDesigns(){
+  if(!products.length)products=await (await fetch('/api/products')).json();
+  const list=products.filter(p=>p.category===$('cat').value);
+  $('designs').innerHTML=list.map(p=>'<img data-c="'+p.code+'" src="'+encodeURI(p.nailTexture||p.image)+'" alt="'+esc(p.name)+'">').join('');
+  document.querySelectorAll('.designs img').forEach(i=>i.onclick=()=>{document.querySelectorAll('.designs img').forEach(x=>x.classList.remove('on'));i.classList.add('on');chosenImg=i;draw()});
+}
+$('cat').onchange=()=>{chosenImg=null;loadDesigns();draw()};
+
+// 2D overlay: the design is clipped to each detected nail shape (position, size and angle from the scan)
+function draw(){
+  const cv=$('cv'),W=handImg.width,H=handImg.height;cv.width=W;cv.height=H;const g=cv.getContext('2d');g.drawImage(handImg,0,0);
+  if(!chosenImg||!chosenImg.complete)return;
+  scanData.nails.forEach(n=>{
+    const k=n.keypoints,P=a=>[a[0]*W,a[1]*H],cu=P(k.cuticle),tp=P(k.tip),el=P(k.edgeLeft),er=P(k.edgeRight);
+    const cx=(cu[0]+tp[0])/2,cy=(cu[1]+tp[1])/2,len=Math.hypot(tp[0]-cu[0],tp[1]-cu[1]),wid=Math.hypot(er[0]-el[0],er[1]-el[1]);
+    const ang=Math.atan2(tp[1]-cu[1],tp[0]-cu[0])-Math.PI/2;
+    g.save();g.translate(cx,cy);g.rotate(ang);g.beginPath();g.ellipse(0,0,wid/2,len/2*1.05,0,0,Math.PI*2);g.clip();
+    const iw=chosenImg.naturalWidth,ih=chosenImg.naturalHeight,s=Math.max(wid/iw,len/ih)*(chosenImg.src.includes('.png')?1:2.2);
+    g.globalAlpha=.93;g.drawImage(chosenImg,-iw*s/2,-ih*s/2,iw*s,ih*s);g.globalAlpha=.25;
+    const gl=g.createLinearGradient(-wid/2,-len/2,wid/2,len/2);gl.addColorStop(0,'#fff');gl.addColorStop(.5,'transparent');g.fillStyle=gl;g.fillRect(-wid,-len,wid*2,len*2);
+    g.restore();
+  });
+}
+$('use').onclick=()=>{location.href='/#collection'};
+</script></main></body></html>
